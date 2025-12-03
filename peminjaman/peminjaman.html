@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peminjaman Buku</title>
+    <link rel="stylesheet" href="peminjaman.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>📚 Peminjaman Buku</h1>
+        <button class="btn-back" onclick="window.location.href='../dashboard/dashboard.html'">Kembali</button>
+    </nav>
+
+    <div class="container">
+        <!-- Form Peminjaman -->
+        <div class="card">
+            <h2>Form Peminjaman</h2>
+            <form id="formPeminjaman">
+                <div class="form-group">
+                    <label for="selectUser">Nama User:</label>
+                    <select id="selectUser" required>
+                        <option value="">-- Pilih User --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalPinjam">Tanggal Pinjam:</label>
+                    <input type="date" id="tanggalPinjam" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectBuku">Pilih Buku:</label>
+                    <div style="display: flex; gap: 10px;">
+                        <select id="selectBuku" style="flex: 1;">
+                            <option value="">-- Pilih Buku --</option>
+                        </select>
+                        <button type="button" class="btn-add" onclick="tambahBuku()">+ Tambah</button>
+                    </div>
+                </div>
+
+                <!-- List Buku yang Dipilih -->
+                <div id="listBukuDipilih" class="list-buku-dipilih">
+                    <p class="empty-list">Belum ada buku dipilih</p>
+                </div>
+
+                <button type="submit" class="btn-submit">Simpan Peminjaman</button>
+            </form>
+        </div>
+
+        <!-- Detail Peminjaman -->
+        <div class="card">
+            <h2>Detail Peminjaman</h2>
+            <div id="listPeminjaman" class="list-peminjaman">
+                <p class="loading">Memuat data...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../auth.js"></script>
+    <script>
+        // Check auth saat halaman load
+        checkAuth();
+    </script>
+    <script src="peminjaman.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>API buku santri</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div class="container">
+            <h1>API buku santri</h1>
+            <form id="messageForm">
+                <input type="text" id="nama_buku" placeholder="Nama buku" required>
+                <textarea id="penerbit" placeholder="Tulis penerbit disini..." required></textarea>
+                <button type="submit">kirim nama buku</button>
+            </form>
+            <hr>
+            <h2>daftar buku santri</h2>
+            <ul id="messageList"></ul>
+        </div>
+        <script src="../auth.js"></script>
+        <script>
+            // Check auth saat halaman load
+            checkAuth();
+        </script>
+        <script src="script.js"></script>
+    </body>
+</html>
+
